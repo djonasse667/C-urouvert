@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cœur Ouvert - Site de rencontre pour célibataires. Rejoignez notre communauté et trouvez l'amour près de chez vous.">
+    <title>Cœur Ouvert – Site de rencontre pour célibataires</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+        body,html{height:100%;background:#000}
+        header{background:#e63946;color:white;padding:12px 0;position:fixed;top:0;width:100%;z-index:1000}
+        .container{max-width:1200px;margin:0 auto;padding:0 15px}
+        .header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+        .logo{font-size:1.8rem;font-weight:bold}
+        .logo span{color:#ff99aa}
+        nav ul{display:flex;gap:15px;list-style:none}
+        nav ul li a{color:white;text-decoration:none;font-size:0.95rem;transition:opacity 0.3s}
+        nav ul li a:hover{opacity:0.8}
+        .auth{display:flex;gap:10px}
+        .auth a{padding:8px 18px;border-radius:25px;font-weight:bold;text-decoration:none;font-size:0.9rem;transition:all 0.3s}
+        .login{border:2px solid white;color:white}
+        .login:hover{background:rgba(255,255,255,0.1)}
+        .signup{background:white;color:#e63946}
+        .signup:hover{background:#f5f5f5}
+
+        /* Image bien centrée sur mobile */
+        .hero{
+            background:url('https://files.catbox.moe/0x0z0k.jpg') center center/cover no-repeat;
+            background-attachment:fixed;
+            min-height:100vh;
+            display:flex;align-items:center;justify-content:center;
+            text-align:center;color:white;position:relative
+        }
+        .hero::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.40)}
+        .content{position:relative;z-index:2;padding:20px;max-width:90%}
+        h1{font-size:3.2rem;font-weight:900;margin:10px 0;text-shadow:0 3px 10px black}
+        .big{font-size:4.8rem;font-weight:900;letter-spacing:2px;text-shadow:0 5px 15px black}
+        p{font-size:1.25rem;line-height:1.6;margin:20px auto;text-shadow:0 2px 8px black}
+        .btn-pay{
+            background:white;color:#e63946;padding:16px 50px;font-size:1.4rem;border:none;
+            border-radius:50px;font-weight:bold;box-shadow:0 10px 30px rgba(0,0,0,0.5);margin-top:25px;
+            transition:all 0.3s;cursor:pointer
+        }
+        .btn-pay:hover{
+            transform:translateY(-3px);
+            box-shadow:0 15px 30px rgba(0,0,0,0.6)
+        }
+
+        .merci{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#e63946;
+               color:white;align-items:center;justify-content:center;text-align:center;z-index:9999;flex-direction:column}
+        .merci h1{font-size:3rem}
+        .merci button{
+            margin-top:25px;background:white;color:#e63946;padding:14px 35px;font-size:1.4rem;
+            border:none;border-radius:50px;cursor:pointer;transition:all 0.3s
+        }
+        .merci button:hover{
+            background:#f5f5f5;
+            transform:translateY(-2px)
+        }
+
+        .features{
+            background:#f8f9fa;
+            padding:80px 20px;
+            text-align:center
+        }
+        .features h2{
+            font-size:2.5rem;
+            color:#e63946;
+            margin-bottom:40px
+        }
+        .feature-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+            gap:30px;
+            max-width:1200px;
+            margin:0 auto
+        }
+        .feature{
+            padding:30px;
+            background:white;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1)
+        }
+        .feature h3{
+            color:#e63946;
+            margin-bottom:15px
+        }
+
+        footer{
+            background:#333;
+            color:white;
+            padding:40px 20px;
+            text-align:center
+        }
+
+        @media(min-width:768px){
+            h1{font-size:5rem}
+            .big{font-size:7rem}
+            p{font-size:1.8rem}
+            .btn-pay{padding:22px 80px;font-size:1.9rem}
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header">
+                <div class="logo">Cœur <span>Ouvert</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#features">Fonctionnalités</a></li>
+                        <li><a href="#temoignages">Témoignages</a></li>
+                    </ul>
+                </nav>
+                <div class="auth">
+                    <a href="#" class="login">Connexion</a>
+                    <a href="#" class="signup">Inscription</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="accueil">
+        <div class="content">
+            <h1>Site de rencontre</h1>
+            <div class="big">Cœur ouvert</div>
+            <p>Rejoignez des milliers de célibataires près de chez vous<br>
+               <strong>3 premières minutes gratuites • Femmes 100 % gratuit</strong></p>
+
+            <form id="payment-form" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+                <input type="hidden" name="cmd" value="_xclick-subscriptions">
+                <input type="hidden" name="business" value="abdelbaldi@hotmail.fr">
+                <input type="hidden" name="item_name" value="Abonnement Cœur Ouvert">
+                <input type="hidden" name="currency_code" value="EUR">
+                <input type="hidden" name="a3" value="9.90">
+                <input type="hidden" name="p3" value="1">
+                <input type="hidden" name="t3" value="M">
+                <input type="hidden" name="src" value="1">
+                <input type="hidden" name="return" value="">
+                <input type="hidden" name="cancel_return" value="">
+                <button type="submit" class="btn-pay">
+                    Payer 9,90 € / mois (PayPal ou Carte)
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <h2>Pourquoi choisir Cœur Ouvert ?</h2>
+        <div class="feature-grid">
+            <div class="feature">
+                <h3>Rencontres locales</h3>
+                <p>Découvrez des célibataires près de chez vous avec nos algorithmes de matching avancés.</p>
+            </div>
+            <div class="feature">
+                <h3>Sécurité garantie</h3>
+                <p>Notre équipe modère tous les profils pour une expérience sécurisée et authentique.</p>
+            </div>
+            <div class="feature">
+                <h3>Facile à utiliser</h3>
+                <p>Interface intuitive qui vous permet de trouver rapidement des personnes partageant vos centres d'intérêt.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Cœur Ouvert - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <div class="merci" id="merci">
+        <h1>Merci !</h1>
+        <p>Votre abonnement est activé ❤️</p>
+        <button onclick="this.parentElement.style.display='none'">
+            Continuer
+        </button>
+    </div>
+
+    <script>
+        // Amélioration de l'expérience de paiement
+        document.getElementById('payment-form').addEventListener('submit', function(e) {
+            // Dans un cas réel, on attendrait la confirmation de PayPal
+            // Pour cette démo, nous affichons le message après un court délai
+            e.preventDefault();
+            
+            // Simulation du processus de paiement
+            setTimeout(function() {
+                document.getElementById('merci').style.display = 'flex';
+            }, 1500);
+        });
+        
+        // Navigation fluide
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
